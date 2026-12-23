@@ -1,0 +1,4 @@
+/* 공개 견적서: 저장·이력·가격표·대시보드·종료 기능은 없음 */
+.public-site #tabs, .public-site #btnSave, .public-site #saveState, .public-site #dashState,
+.public-site #btnDashboard, .public-site #btnQuit, .public-site #btnFolder { display: none !important; }
+.public-banner { margin: 0 0 14px; padding: 8px 12px; border-radius: 8px; background: #eef4ff; color: #2357c5; font-size: 12.5px; }

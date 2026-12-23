@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견적서 작성</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css?v=20261223122428">
+<link rel="stylesheet" href="public.css?v=20261223122428">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><strong id="academyName">자동 견적서</strong><span id="catalogVer" class="muted"></span></div>
+  <div class="tabs" id="tabs">
+    <button data-view="editor" class="on">견적 작성</button>
+    <button data-view="history">견적 이력</button>
+    <button data-view="catalog">가격표</button>
+  </div>
+  <nav id="editorActions">
+    <span id="saveState" class="muted"></span>
+    <button id="btnNew" class="ghost">새 견적</button>
+    <button id="btnSave">저장</button>
+    <button id="btnPreview" class="primary">미리보기 · 출력</button>
+  </nav>
+  <span id="dashState" class="muted" title="상담·매출 대시보드로 발행 견적 전송 상태"></span>
+  <button id="btnDashboard" class="ghost" title="상담·매출 대시보드 연동 설정 (주소·연동 키)">대시보드 연동</button>
+  <button id="btnQuit" class="ghost" title="프로그램을 종료합니다">종료</button>
+</header>
+
+<main class="layout view" id="view-editor">
+  <section class="form">
+    <div id="renewalBanner" class="note discretion" hidden style="margin:0 0 14px"></div>
+    <!-- 기본 정보 -->
+    <div class="card">
+      <h2>기본 정보</h2>
+      <div class="grid g4">
+        <label>상담자<input id="customerName" placeholder="이름"></label>
+        <label>연락처<input id="customerPhone" placeholder="010-0000-0000"></label>
+        <label>담당 멘토<select id="mentor"></select></label>
+        <label>견적일<input id="quoteDate" type="date"></label>
+      </div>
+      <div class="grid g4">
+        <label class="span2">과정명 (견적서 제목)<input id="courseTitle" list="courseNames" placeholder="예: 게임원화"></label>
+        <datalist id="courseNames"></datalist>
+      </div>
+    </div>
+
+    <!-- 수강 과목 -->
+    <div class="card">
+      <h2>수강 과목 <span class="muted">과목마다 평일·주말 자유 선택 · 유료 + 무료(패키지) + 장학지원혜택(재량)</span></h2>
+      <div id="items"></div>
+      <button id="btnAddItem" class="ghost wide">+ 과목 추가</button>
+    </div>
+
+    <!-- 지원/할인 -->
+    <div class="card">
+      <h2>지원 · 할인</h2>
+      <div class="grid g4">
+        <label class="span2">지원 패키지 이름<select id="supportPackage"></select></label>
+        <label>가등록 금액<input id="prePaid" class="money" inputmode="numeric" placeholder="0"></label>
+        <label>완납일자<input id="dueDate" type="date"></label>
+      </div>
+      <span class="lbl">교육상품권</span>
+      <div class="chips" id="voucherChips"></div>
+      <span class="lbl">지원 내용</span>
+      <div class="checks" id="supportItems"></div>
+      <div class="checks" style="margin-top:10px">
+        <label><input type="checkbox" id="showNotice"> 견적서에 안내 문구 넣기 : <span id="noticeText" class="muted"></span></label>
+      </div>
+    </div>
+
+    <!-- 온라인 / 비고 / 양식 -->
+    <div class="card">
+      <h2>온라인 강좌 · 비고 · 출력 양식</h2>
+      <div class="grid g4">
+        <label><span id="onlineLabel">온라인</span><select id="onlineOption"></select></label>
+        <label>수강료<input id="onlinePrice" class="money" inputmode="numeric"></label>
+        <label class="span2">출력 양식
+          <div class="seg" id="layout"><button data-v="summary">요약형</button><button data-v="monthly">월별 일정형</button></div>
+        </label>
+      </div>
+      <label>비고<textarea id="memo" rows="2" placeholder="견적서에 함께 표시됩니다"></textarea></label>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card sticky">
+      <h2>계산 결과</h2>
+      <dl id="summary"></dl>
+      <div class="final"><span>최종 수강료</span><strong id="final">0원</strong></div>
+      <div class="per-month" title="최종 수강료 ÷ 개월 (만원 아래 버림). 견적서에 함께 표시됩니다">
+        <strong id="perMonth">-</strong>
+        <label>나눌 개월<input id="monthlyMonths" type="number" min="1" max="60" inputmode="numeric"></label>
+      </div>
+      <div id="korean" class="muted center"></div>
+      <div id="discretion"></div>
+      <div id="warnings"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- 견적 이력 -->
+<main class="page view" id="view-history" hidden>
+  <div class="card">
+    <div class="toolbar">
+      <input id="hKeyword" placeholder="상담자 · 연락처 · 과정 검색" class="grow">
+      <select id="hStatus"><option value="">전체</option><option value="draft">임시저장</option><option value="issued">발행</option></select>
+      <select id="hMentor"></select>
+      <span id="hCount" class="muted"></span>
+    </div>
+    <table class="list">
+      <thead><tr><th>수정일</th><th>상태</th><th>상담자</th><th>연락처</th><th>과정</th><th class="r">최종 수강료</th><th>재량</th><th></th></tr></thead>
+      <tbody id="hRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<!-- 가격표 -->
+<main class="page view" id="view-catalog" hidden>
+  <div class="card">
+    <div class="toolbar">
+      <div class="seg" id="cTabs">
+        <button data-v="subjects" class="on">과목</button><button data-v="lists">패키지 · 목록</button>
+        <button data-v="people">멘토 · 온라인</button><button data-v="texts">학원 정보 · 문구</button>
+        <button data-v="share">다른 PC와 공유</button>
+      </div>
+      <span class="grow"></span>
+      <span id="cState" class="muted"></span>
+      <input id="cEditor" placeholder="수정한 사람" style="width:110px">
+      <button id="cRevert" class="ghost">되돌리기</button>
+      <button id="cSave" class="primary">가격표 저장</button>
+    </div>
+    <div id="cBody"></div>
+  </div>
+</main>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-bar">
+    <div class="seg" id="previewKind"><button data-v="print" class="on">인쇄·PDF 양식</button><button data-v="image">카톡 이미지 양식</button></div>
+    <div class="actions">
+      <button id="btnPrint">인쇄</button>
+      <button id="btnPdf">PDF 저장</button>
+      <button id="btnPng" class="primary">카톡 이미지 저장</button>
+      <button id="btnFolder" class="ghost" title="저장된 파일 폴더 열기">폴더</button>
+      <button id="btnClosePreview" class="ghost">닫기</button>
+    </div>
+  </div>
+  <div id="exportStatus" class="status" hidden></div>
+  <iframe id="previewFrame" title="견적서 미리보기"></iframe>
+</div>
+
+<!-- 과목 선택 계단식 메뉴: 분류에 마우스를 올리면 오른쪽에 과목이 펼쳐진다 -->
+<div id="subjectMenu" class="cmenu" hidden>
+  <div class="cm-head">
+    <input id="cmSearch" type="search" placeholder="과목 검색 (예: 원화, 웹툰 토)" autocomplete="off">
+    <div class="seg" id="cmDay"><button data-v="평일">평일</button><button data-v="주말">주말</button></div>
+  </div>
+  <div class="cm-body"><ul class="cm-cats" id="cmCats"></ul><ul class="cm-subs" id="cmSubs" hidden></ul></div>
+  <ul class="cm-results" id="cmResults" hidden></ul>
+</div>
+
+<template id="itemTpl">
+  <div class="item">
+    <div class="item-head">
+      <button type="button" class="f-subject picker-btn"></button>
+      <div class="seg f-classes"></div>
+      <button class="icon f-remove" title="과목 삭제">✕</button>
+    </div>
+    <div class="grid g4">
+      <label class="span2">시간표<input class="f-schedule"></label>
+      <label>개강<input class="f-start" placeholder="예: 11월 / 안내예정"></label>
+      <label>월 수강료<input class="f-price money" inputmode="numeric"></label>
+    </div>
+    <span class="lbl">패키지</span>
+    <div class="chips f-packages"></div>
+    <div class="steppers">
+      <div class="stepper"><span>유료</span><button data-d="-1" data-k="paid">−</button><b class="v-paid">0</b><button data-d="1" data-k="paid">+</button></div>
+      <div class="stepper"><span>무료</span><button data-d="-1" data-k="free">−</button><b class="v-free">0</b><button data-d="1" data-k="free">+</button></div>
+      <div class="stepper accent"><span>장학지원혜택</span><button data-d="-1" data-k="extra">−</button><b class="v-extra">0</b><button data-d="1" data-k="extra">+</button></div>
+      <div class="item-total"></div>
+    </div>
+    <details>
+      <summary>월별 일정 · 무료수강 시간</summary>
+      <div class="grid g4">
+        <label>월 수업 일수<input class="f-days" placeholder="예: 10일"></label>
+        <label>월 수업 시간<input class="f-hours" placeholder="예: 30시간"></label>
+        <label>무료수강 시간대<select class="f-freetime"></select></label>
+      </div>
+    </details>
+  </div>
+</template>
+
+<script src="quote-engine.js?v=20261223122428"></script>
+<script src="public.js?v=20261223122428"></script>
+<script src="app.js?v=20261223122428"></script>
+</body>
+</html>

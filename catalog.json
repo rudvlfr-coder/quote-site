@@ -1,0 +1,804 @@
+{
+ "meta": {
+  "version": 14,
+  "updated_at": "2026-12-23T09:51:39"
+ },
+ "academy": {
+  "name": "SBS아카데미게임학원",
+  "footer": "SBS아카데미게임학원 주소 : 부산광역시 부산진구 중앙대로 736 8층 | T.051-714-3764 | Fax. 051-714-3756"
+ },
+ "categories": [
+  "게임아트웍·드로잉",
+  "게임원화",
+  "일러스트/이모티콘",
+  "웹툰",
+  "웹소설",
+  "게임그래픽",
+  "애니메이션",
+  "이펙트",
+  "게임프로그래밍",
+  "게임기획",
+  "게임프로그래밍(계)",
+  "도트애니메이션",
+  "특강·기타",
+  "게임원화·아트웍",
+  "AI원화",
+  "2D스파인",
+  "게임UI·QA",
+  "웹드라마",
+  "포트폴리오",
+  "3D모델링",
+  "이모티콘",
+  "비대면"
+ ],
+ "subjects": [
+  {
+   "id": "wd-001",
+   "name": "게임아트웍",
+   "category": "게임아트웍·드로잉",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 650000,
+   "classes": [
+    {
+     "name": "A게임아트웍",
+     "schedule": "월수금\n월수\n(3H)"
+    },
+    {
+     "name": "B게임아트웍",
+     "schedule": "화목\n화목금\n(3H)"
+    },
+    {
+     "name": "A기초드로잉",
+     "schedule": "월수금\n월수\n(2H)"
+    },
+    {
+     "name": "B기초드로잉",
+     "schedule": "화목\n화목금\n(2H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-005",
+   "name": "게임원화",
+   "category": "게임원화",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 650000,
+   "classes": [
+    {
+     "name": "A반",
+     "schedule": "월수금\n월수\n(3H)"
+    },
+    {
+     "name": "B반",
+     "schedule": "화목화\n목금\n(3H)"
+    },
+    {
+     "name": "B원화포폴(비대면)",
+     "schedule": "화목화\n목금\n(3H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-008",
+   "name": "B게임/애니포폴",
+   "category": "포트폴리오",
+   "day_type": "평일",
+   "schedule": "화목화\n목금\n(3H)",
+   "price": 550000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-009",
+   "name": "일러스트",
+   "category": "일러스트/이모티콘",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 650000,
+   "classes": [
+    {
+     "name": "TCG/일러스트",
+     "schedule": "월수금\n월수\n(3H)"
+    },
+    {
+     "name": "이모티콘 일러스트",
+     "schedule": "목금\n(2H)",
+     "price": 450000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-011",
+   "name": "웹툰",
+   "category": "웹툰",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 700000,
+   "classes": [
+    {
+     "name": "웹툰코믹스",
+     "schedule": "월화수목금\n(2H)"
+    },
+    {
+     "name": "A웹툰드로잉",
+     "schedule": "월수금\n월수\n(3H)",
+     "price": 650000
+    },
+    {
+     "name": "B웹툰드로잉",
+     "schedule": "화목\n화목금\n(3H)",
+     "price": 650000
+    },
+    {
+     "name": "목금 웹툰",
+     "schedule": "목금\n(2H)",
+     "price": 500000
+    },
+    {
+     "name": "A웹툰기초",
+     "schedule": "월수금\n월수\n(3H)",
+     "price": 550000
+    },
+    {
+     "name": "A웹툰중급",
+     "schedule": "월수금\n월수\n(2H)",
+     "price": 550000
+    },
+    {
+     "name": "웹툰고급",
+     "schedule": "월화수\n(2H)",
+     "price": 600000
+    },
+    {
+     "name": "B스튜디오취업",
+     "schedule": "화목\n화목금\n(3H)",
+     "price": 700000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-018",
+   "name": "웹소설(전면비대면)",
+   "category": "웹소설",
+   "day_type": "평일",
+   "schedule": "목금\n(2H)",
+   "price": 450000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-019",
+   "name": "3D그래픽",
+   "category": "3D모델링",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 650000,
+   "classes": [
+    {
+     "name": "모델링기초",
+     "schedule": "월수금\n월수\n(3H)"
+    },
+    {
+     "name": "모델링심화",
+     "schedule": "화목화\n목금\n(3H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-021",
+   "name": "A애니메이션",
+   "category": "애니메이션",
+   "day_type": "평일",
+   "schedule": "월수금\n월수\n(3H)",
+   "price": 650000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-022",
+   "name": "B게임이펙트",
+   "category": "이펙트",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 650000,
+   "classes": [
+    {
+     "name": "B게임이펙트",
+     "schedule": "화목화\n목금\n(3H)"
+    },
+    {
+     "name": "A이펙트(fx)",
+     "schedule": "월수금\n월수\n(3H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-024",
+   "name": "게임프로그래밍",
+   "category": "게임프로그래밍",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 750000,
+   "classes": [
+    {
+     "name": "게임프로그래밍",
+     "schedule": "월화수목금\n(2H)"
+    },
+    {
+     "name": "유니티",
+     "schedule": "월화수목금\n(2H)"
+    },
+    {
+     "name": "언리얼(비대면)",
+     "schedule": "월화수목금\n(2H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-027",
+   "name": "게임기획",
+   "category": "게임기획",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 750000,
+   "classes": [
+    {
+     "name": "게임기획(이영희)",
+     "schedule": "월화수목금\n(2H)"
+    },
+    {
+     "name": "게임기획(서총명)",
+     "schedule": "월화수목\n(2H)",
+     "price": 700000
+    },
+    {
+     "name": "게임기획(비대면)",
+     "schedule": "월수금",
+     "price": 650000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-028",
+   "name": "게임프로그램(계)",
+   "category": "게임프로그래밍(계)",
+   "day_type": "평일",
+   "schedule": "월화수목금\n(3H)",
+   "price": 384800,
+   "classes": [],
+   "note": "계좌제 국비수업",
+   "active": true
+  },
+  {
+   "id": "wd-029",
+   "name": "(비대면)도트애니메이션",
+   "category": "도트애니메이션",
+   "day_type": "평일",
+   "schedule": "수목금(2H)",
+   "price": 550000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-030",
+   "name": "방특(핸드드로잉)",
+   "category": "특강·기타",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 900000,
+   "classes": [
+    {
+     "name": "방특(핸드드로잉)",
+     "schedule": "",
+     "price": 900000
+    },
+    {
+     "name": "방특(AI과정)",
+     "schedule": "",
+     "price": 500000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-001",
+   "name": "일러스트",
+   "category": "일러스트/이모티콘",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 450000,
+   "classes": [
+    {
+     "name": "일러스트",
+     "schedule": "일 (4H)"
+    },
+    {
+     "name": "이모티콘",
+     "schedule": "일 (4H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-005",
+   "name": "게임아트웍",
+   "category": "게임원화·아트웍",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 600000,
+   "classes": [
+    {
+     "name": "토반",
+     "schedule": "토 (7H)"
+    },
+    {
+     "name": "일반",
+     "schedule": "일 (7H)"
+    },
+    {
+     "name": "게임원화s",
+     "schedule": "토 (4H)",
+     "price": 450000
+    },
+    {
+     "name": "게임아트웍s",
+     "schedule": "토 (4H)",
+     "price": 450000
+    },
+    {
+     "name": "AI원화",
+     "schedule": "토 (4H)",
+     "price": 500000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-007",
+   "name": "게임기획(토)",
+   "category": "게임기획",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 500000,
+   "classes": [
+    {
+     "name": "게임기획(토)",
+     "schedule": "토 (4H)"
+    },
+    {
+     "name": "팀프로젝트",
+     "schedule": "토 (4H)",
+     "price": 400000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-009",
+   "name": "C# (토)",
+   "category": "게임프로그래밍",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 500000,
+   "classes": [
+    {
+     "name": "C# (토)",
+     "schedule": "토 (4H)"
+    },
+    {
+     "name": "유니티 (토)",
+     "schedule": "토 (4H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-011",
+   "name": "3D모델링",
+   "category": "3D모델링",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 450000,
+   "classes": [
+    {
+     "name": "(일)게임그래픽/지브러쉬",
+     "schedule": "일 (4H)"
+    },
+    {
+     "name": "(토)게임그래픽",
+     "schedule": "토 (7H)",
+     "price": 600000
+    },
+    {
+     "name": "(일)게임블렌더s",
+     "schedule": "일 (4H)",
+     "price": 450000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-013",
+   "name": "웹툰주말",
+   "category": "웹툰",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 500000,
+   "classes": [
+    {
+     "name": "웹툰스토리",
+     "schedule": "일 (4H)"
+    },
+    {
+     "name": "웹툰기초",
+     "schedule": "일 (4H)",
+     "price": 450000
+    },
+    {
+     "name": "웹툰s",
+     "schedule": "토 (4H)",
+     "price": 450000
+    },
+    {
+     "name": "웹툰(일)",
+     "schedule": "일 (7H)",
+     "price": 600000
+    },
+    {
+     "name": "웹툰입프(토)",
+     "schedule": "토 (7H)",
+     "price": 700000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-018",
+   "name": "웹소설",
+   "category": "웹소설",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 500000,
+   "classes": [
+    {
+     "name": "토반",
+     "schedule": "토 (4H)"
+    },
+    {
+     "name": "일반",
+     "schedule": "일 (4H)"
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-022",
+   "name": "비대면",
+   "category": "비대면",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 600000,
+   "classes": [
+    {
+     "name": "(비대면)일게임UI",
+     "schedule": "일(4H)"
+    },
+    {
+     "name": "(비대면)토게임UI",
+     "schedule": "토(4H)"
+    },
+    {
+     "name": "(비대면)게임QA",
+     "schedule": "일(4H)"
+    },
+    {
+     "name": "(비대면)2d스파인",
+     "schedule": "일(4H)",
+     "price": 550000
+    }
+   ],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-025",
+   "name": "(비대면)웹드라마",
+   "category": "웹드라마",
+   "day_type": "주말",
+   "schedule": "토(4H)",
+   "price": 500000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "we-mwnark1n",
+   "name": "AI과정 (특강)",
+   "category": "특강·기타",
+   "day_type": "주말",
+   "schedule": "",
+   "price": 500000,
+   "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-mxzf2wo4",
+   "name": "2D애니메이션",
+   "category": "애니메이션",
+   "day_type": "평일",
+   "schedule": "월수금(3H)",
+   "price": 700000,
+   "classes": [],
+   "note": "",
+   "active": true
+  }
+ ],
+ "packages": [
+  {
+   "paid": 1,
+   "free": 0
+  },
+  {
+   "paid": 2,
+   "free": 0
+  },
+  {
+   "paid": 2,
+   "free": 1
+  },
+  {
+   "paid": 3,
+   "free": 1
+  },
+  {
+   "paid": 4,
+   "free": 2
+  },
+  {
+   "paid": 5,
+   "free": 3
+  },
+  {
+   "paid": 7,
+   "free": 3
+  },
+  {
+   "paid": 8,
+   "free": 4
+  },
+  {
+   "paid": 10,
+   "free": 6
+  },
+  {
+   "paid": 11,
+   "free": 7
+  },
+  {
+   "paid": 14,
+   "free": 10
+  }
+ ],
+ "support_packages": [
+  "장학지원 패키지",
+  "학생지원 패키지",
+  "취준지원 패키지",
+  "지스타 패키지",
+  "공무원지원 패키지",
+  "프리패스 패키지",
+  "장년혜택 패키지",
+  "국비지원 패키지",
+  "특별지원 별도"
+ ],
+ "support_items": [
+  "실습장비제공",
+  "자습실이용",
+  "세미나제공",
+  "취업/진학면담"
+ ],
+ "vouchers": [
+  50000,
+  100000,
+  200000,
+  300000,
+  500000
+ ],
+ "free_times": [
+  "9시",
+  "10시",
+  "11시",
+  "12시",
+  "13시",
+  "14시",
+  "15시",
+  "16시",
+  "17시",
+  "18시",
+  "19시",
+  "20시"
+ ],
+ "course_names": [
+  "디지털드로잉",
+  "일러스트",
+  "게임그래픽",
+  "게임원화",
+  "웹툰",
+  "웹소설",
+  "게임기획",
+  "게임프로그래밍",
+  "팀프로젝트",
+  "AI"
+ ],
+ "online": {
+  "label": "따즈아",
+  "options": [
+   {
+    "name": "1개월",
+    "price": 0,
+    "display": "무료지원"
+   },
+   {
+    "name": "1년",
+    "price": 320000,
+    "display": ""
+   },
+   {
+    "name": "2년",
+    "price": 390000,
+    "display": ""
+   },
+   {
+    "name": "3년",
+    "price": 500000,
+    "display": ""
+   },
+   {
+    "name": "평생",
+    "price": 990000,
+    "display": ""
+   },
+   {
+    "name": "게임패키지",
+    "price": 250000,
+    "display": ""
+   },
+   {
+    "name": "블러",
+    "price": null,
+    "display": ""
+   }
+  ]
+ },
+ "mentors": [
+  {
+   "id": "m2",
+   "name": "조재정",
+   "phone": "051-714-2146",
+   "mobile": "010-4453-4948",
+   "email": "jaejeong4948@koreaedugroup.com"
+  },
+  {
+   "id": "m3",
+   "name": "김경필",
+   "phone": "051-714-3063",
+   "mobile": "010-9753-6667",
+   "email": "rudvlfr@koreaedugroup.com"
+  },
+  {
+   "id": "m4",
+   "name": "박준영",
+   "phone": "051-714-3716",
+   "mobile": "010-2232-6006",
+   "email": "wnsdud@koreaedugroup.com"
+  },
+  {
+   "id": "m5",
+   "name": "백종원",
+   "phone": "051-714-2928",
+   "mobile": "010-4740-9432",
+   "email": "wegy0820@koreaedugroup.com"
+  },
+  {
+   "id": "m6",
+   "name": "한승보",
+   "phone": "051-714-2896",
+   "mobile": "010-8010-4044",
+   "email": "aluvs@koreaedugroup.com"
+  },
+  {
+   "id": "m7",
+   "name": "최현민",
+   "phone": "051-714-3765",
+   "mobile": "010-2221-8293",
+   "email": "gusals@koreaedugroup.com"
+  },
+  {
+   "id": "m8",
+   "name": "정진솔",
+   "phone": "051-714-3757",
+   "mobile": "010-8965-2685",
+   "email": "jinsole@koreaedugroup.com"
+  },
+  {
+   "id": "m9",
+   "name": "강민구",
+   "phone": "051-714-2897",
+   "mobile": "010-4148-0104",
+   "email": "rkdalsrn32@koreaedugroup.com"
+  },
+  {
+   "id": "m10",
+   "name": "김라이",
+   "phone": "051-714-3761",
+   "mobile": "010-5149-2781",
+   "email": "raei9803@koreaedugroup.com"
+  },
+  {
+   "id": "m11",
+   "name": "장성현",
+   "phone": "051-714-3784",
+   "mobile": "010-8781-3622",
+   "email": "gusglk@koreaedugroup.com"
+  }
+ ],
+ "card_info": [
+  "롯데 : 최대할부 12개월 / -",
+  "삼성 : 최대할부 6개월 / 무이자 6개월",
+  "신한 : 최대할부 12개월 / 무이자 3개월",
+  "현대 : 최대할부 24개월 / 무이자 3개월",
+  "국민 : 최대할부 18개월 / 무이자 3개월",
+  "하나 : 최대할부 18개월 / -",
+  "농협 : 최대할부 24개월 / 무이자 3개월",
+  "비씨 : 최대할부 6개월 / 무이자 3개월",
+  "우리 : 최대할부 24개월 / 무이자 3개월"
+ ],
+ "partial_interest": [
+  "국민: 6개월 (3개월) / 10개월 (5개월)",
+  "현대: 8개월 (4개월) / 10개월 (5개월) / 12개월 (6개월)",
+  "농협: 4~6개월 (2~4개월) / 7~10개월(4~7개월) /12개월 (8개월)",
+  "하나,우리: 10개월(6개월) / 12개월(7개월)"
+ ],
+ "labels": {
+  "free": "패키지",
+  "extra_free": "장학지원혜택",
+  "voucher": "교육상품권"
+ },
+ "notices": {
+  "validity": "본 견적서는 완납일자 이후 자동 삭제됩니다."
+ },
+ "design": {
+  "print": "modern",
+  "image": "mobile"
+ }
+}
