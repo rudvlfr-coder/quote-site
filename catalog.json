@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": 14,
-  "updated_at": "2026-12-23T09:51:39"
+  "version": 21,
+  "updated_at": "2026-12-23T17:07:08"
  },
  "academy": {
   "name": "SBS아카데미게임학원",
@@ -42,19 +42,23 @@
    "classes": [
     {
      "name": "A게임아트웍",
-     "schedule": "월수금\n월수\n(3H)"
+     "schedule": "월수금\n월수\n(3H)",
+     "price": 650000
     },
     {
      "name": "B게임아트웍",
-     "schedule": "화목\n화목금\n(3H)"
+     "schedule": "화목\n화목금\n(3H)",
+     "price": 650000
     },
     {
      "name": "A기초드로잉",
-     "schedule": "월수금\n월수\n(2H)"
+     "schedule": "월수금\n월수\n(2H)",
+     "price": 550000
     },
     {
      "name": "B기초드로잉",
-     "schedule": "화목\n화목금\n(2H)"
+     "schedule": "화목\n화목금\n(2H)",
+     "price": 550000
     }
    ],
    "note": "",
@@ -89,7 +93,7 @@
    "name": "B게임/애니포폴",
    "category": "포트폴리오",
    "day_type": "평일",
-   "schedule": "화목화\n목금\n(3H)",
+   "schedule": "화목\n화목금 (2H)",
    "price": 550000,
    "classes": [],
    "note": "",
@@ -200,7 +204,7 @@
   },
   {
    "id": "wd-021",
-   "name": "A애니메이션",
+   "name": "3D애니메이션",
    "category": "애니메이션",
    "day_type": "평일",
    "schedule": "월수금\n월수\n(3H)",
@@ -560,6 +564,26 @@
    "schedule": "월수금(3H)",
    "price": 700000,
    "classes": [],
+   "note": "",
+   "active": true
+  },
+  {
+   "id": "wd-mxzu3goh",
+   "name": "버츄얼캐릭터제작",
+   "category": "게임아트웍·드로잉",
+   "day_type": "평일",
+   "schedule": "",
+   "price": 600000,
+   "classes": [
+    {
+     "name": "A반",
+     "schedule": "월수금(2H)"
+    },
+    {
+     "name": "B반",
+     "schedule": "화목금(2H)"
+    }
+   ],
    "note": "",
    "active": true
   }

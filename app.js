@@ -27,18 +27,28 @@ async function api(path, body) {
   return data;
 }
 
+// 서버 모드에서 다른 PC 로 열었을 때 (대시보드 로그인) — 서버 PC 자신이면 local: true
+let ME = {local: true};
+function downloadFile(url) {
+  const a = document.createElement("a");
+  a.href = url; a.download = "";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 
 // ------------------------------------------------------------ 새 견적
-const newId = () => crypto.randomUUID().replace(/-/g, "");
+// randomUUID 는 https·127.0.0.1 에서만 됨 → 사내 주소(http://192.168.0.236:8765)로 열어도 되게 getRandomValues 로 만든다
+const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
 
 function newQuote() {
+  const me = CAT.mentors.find(m => ME.display_name && m.name === ME.display_name);   // 로그인한 멘토를 기본 담당으로
   return {
     id: newId(),          // 같은 견적은 같은 id 로 덮어써야 하므로 화면에서 정한다
     quote_date: today(), due_date: today(1),
     customer: {name: "", phone: "", ref_id: "", ref_kind: ""},
     renewal_info: {},
-    mentor_id: CAT.mentors[0]?.id || "", course_title: "", day_type: "평일",
+    mentor_id: me?.id || CAT.mentors[0]?.id || "", course_title: "", day_type: "평일",
     items: [emptyItem()],
     support_package: CAT.support_packages[0] || "", support_items: [...CAT.support_items],
     voucher: 0, pre_paid: 0, online_option: "", online_price: null, online_display: "",
@@ -248,7 +258,9 @@ async function exportFile(kind, msg) {
     if (PUBLIC) { st.textContent = await window.PUBLIC_SITE.exportFile(kind, Q); return; }   // 내 기기에 저장
 
     const r = await api("/api/export", {quote: Q, kind});
-    st.textContent = `저장했습니다: ${r.name} (견적 이력에도 저장됨)`;
+    if (r.download) downloadFile(r.download);                          // 다른 PC: 이 PC 로 내려받기
+    st.textContent = r.download ? `내려받았습니다: ${r.name} (이 PC 의 다운로드 폴더, 견적 이력에도 저장됨)`
+                                : `저장했습니다: ${r.name} (견적 이력에도 저장됨)`;
     markSaved(r.saved);
   } catch (e) {
     st.className = "status err"; st.textContent = `저장 실패: ${e.message}`;
@@ -608,6 +620,13 @@ window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); 
 // ------------------------------------------------------------ 시작
 (async () => {
   CAT = await api("/api/catalog");
+  if (!PUBLIC) {
+    ME = await api("/api/me").catch(() => ({local: true}));
+    if (!ME.local) {                     // 다른 PC (서버 모드): 서버 PC 의 프로그램·폴더·연동 설정은 못 건드림
+      ["#btnQuit", "#btnFolder", "#btnDashboard"].forEach(s => { $(s).hidden = true; });
+      $("#catalogVer").title = `${ME.display_name || ME.name} 로그인`;
+    }
+  }
   Q = newQuote();
   setupStatic();
   renderAll();
