@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": 21,
-  "updated_at": "2026-12-23T17:07:08"
+  "version": 22,
+  "updated_at": "2026-12-23T17:08:22"
  },
  "academy": {
   "name": "SBS아카데미게임학원",
@@ -716,11 +716,6 @@
     "name": "게임패키지",
     "price": 250000,
     "display": ""
-   },
-   {
-    "name": "블러",
-    "price": null,
-    "display": ""
    }
   ]
  },
@@ -745,13 +740,6 @@
    "phone": "051-714-3716",
    "mobile": "010-2232-6006",
    "email": "wnsdud@koreaedugroup.com"
-  },
-  {
-   "id": "m5",
-   "name": "백종원",
-   "phone": "051-714-2928",
-   "mobile": "010-4740-9432",
-   "email": "wegy0820@koreaedugroup.com"
   },
   {
    "id": "m6",

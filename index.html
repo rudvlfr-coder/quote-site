@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>견적서 작성</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=20261223170800">
-<link rel="stylesheet" href="public.css?v=20261223170800">
+<link rel="stylesheet" href="style.css?v=20261223172137">
+<link rel="stylesheet" href="public.css?v=20261223172137">
 </head>
 <body>
 <header class="topbar">
@@ -149,6 +149,12 @@
   <iframe id="previewFrame" title="견적서 미리보기"></iframe>
 </div>
 
+<!-- 휴대폰 화면에서만: 아래에 고정되는 최종 금액 막대 (계산 결과가 맨 아래라 입력하면서 금액을 보게) -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="amt"><span>최종 수강료</span><b id="mbFinal">0원</b><span id="mbMonth"></span></div>
+  <button class="primary" id="mbPreview">미리보기 · 출력</button>
+</div>
+
 <!-- 과목 선택 계단식 메뉴: 분류에 마우스를 올리면 오른쪽에 과목이 펼쳐진다 -->
 <div id="subjectMenu" class="cmenu" hidden>
   <div class="cm-head">
@@ -190,8 +196,8 @@
   </div>
 </template>
 
-<script src="quote-engine.js?v=20261223170800"></script>
-<script src="public.js?v=20261223170800"></script>
-<script src="app.js?v=20261223170800"></script>
+<script src="quote-engine.js?v=20261223172137"></script>
+<script src="public.js?v=20261223172137"></script>
+<script src="app.js?v=20261223172137"></script>
 </body>
 </html>

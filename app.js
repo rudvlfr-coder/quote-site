@@ -230,6 +230,7 @@ function setupStatic() {
     dirty = false; savedStatus = ""; setSaveState("새 견적");
   };
   $("#btnPreview").onclick = () => { $("#drawer").hidden = false; refreshPreview(); };
+  $("#mbPreview").onclick = () => $("#btnPreview").click();
   $("#btnClosePreview").onclick = () => { $("#drawer").hidden = true; };
 
   // 출력
@@ -588,6 +589,8 @@ const recalc = debounce(async () => {
     $("#perMonth").textContent = s.monthly_amount
       ? `월 ${Math.floor(s.monthly_amount / 10000).toLocaleString("ko-KR")}만원 (${s.monthly_basis}개월 기준)` : "월 금액 -";
     $("#monthlyMonths").placeholder = s.auto_monthly_months ? `자동 ${s.auto_monthly_months}` : "";
+    $("#mbFinal").textContent = won(s.final);                          // 휴대폰 아래 고정 막대
+    $("#mbMonth").textContent = s.monthly_amount ? $("#perMonth").textContent : "";
     $("#discretion").innerHTML = r.discretion.length
       ? `<div class="note discretion"><b>재량 적용${PUBLIC ? "" : " (이력에 기록됨)"}</b><ul>${r.discretion.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>` : "";
     $("#warnings").innerHTML = r.warnings.length
@@ -600,11 +603,22 @@ const recalc = debounce(async () => {
 const refreshPreview = debounce(async () => {
   if ($("#drawer").hidden) return;
   try {
-    $("#previewFrame").srcdoc = (await api("/api/preview", {quote: Q, purpose: previewPurpose})).html;
+    const frame = $("#previewFrame");
+    frame.onload = fitPreview;
+    frame.srcdoc = (await api("/api/preview", {quote: Q, purpose: previewPurpose})).html;
   } catch (e) {
     $("#previewFrame").srcdoc = `<p style="color:#c00">미리보기 오류: ${esc(e.message)}</p>`;
   }
 }, 300);
+
+/** 미리보기 견적서가 창보다 넓으면(휴대폰) 화면에서만 줄여 보여 줌 — 출력 파일에는 영향 없음 */
+function fitPreview() {
+  const frame = $("#previewFrame"), doc = frame.contentDocument, d = doc?.querySelector(".doc");
+  if (!d) return;
+  doc.documentElement.style.zoom = "";
+  const w = d.offsetWidth + 16;
+  if (w > frame.clientWidth) doc.documentElement.style.zoom = String(frame.clientWidth / w);
+}
 
 function changed() { markDirty(); recalc(); refreshPreview(); }
 
